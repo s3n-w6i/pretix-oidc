@@ -30,7 +30,10 @@ def oidc_callback(request):
             auth_backend.identifier,
             user_data["uuid"],
             user_data["email"],
-            set_always={"fullname": user_data["fullname"]},
+            set_always={
+                "fullname": user_data["fullname"],
+                "is_verified": user_data["is_verified"]
+            },
             set_on_creation={},
         )
     except EmailAddressTakenError:

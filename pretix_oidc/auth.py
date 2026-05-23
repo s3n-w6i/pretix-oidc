@@ -123,6 +123,7 @@ class OIDCAuthBackend(BaseAuthBackend):
         user_data = {
             "uuid": userinfo[config.get("oidc", "unique_attribute", fallback="sub")],
             "email": userinfo["email"],
+            "is_verified": userinfo.get("email_verified", False),
             "fullname": userinfo["name"],
             "auth_backend": self.identifier,
         }
